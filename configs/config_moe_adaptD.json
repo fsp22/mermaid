@@ -1,0 +1,59 @@
+{
+    "name": "MoeWithMergingAndDomainSignalAdaptation",
+    "trainer_name": "TrainerCrossDomainWithMergingAndDomainSignalForAdaptation",
+    "n_gpu": 1,
+
+    "text_embedding_size": 1024,
+    "trainable_expert": true,
+    "use_hard_prediction": false,
+    "use_mapper": false,
+    "model_group_type": "by_datasets",
+    "use_ties_merging": true,
+    "pre_train_domain_classifier": true,
+    "moe_model_dump": "saved/models/MoeWithMergingAndDomainSignal/0327_124652/checkpoint-model-D.pth",
+
+    "budget_size": 300,
+    "num_experts": 4,
+    "budget_adaptation": [22, 44, 67, 89, 111],
+
+
+    "dataset1": {
+        "name": "Coaid",
+        "type": "TextDataset",
+        "args":{
+            "file_path": "dataset/fn_data/dataset_coaid_textemb_deberta.parquet"
+        }
+    },
+
+    "dataset1_loader": {
+        "type": "DataLoader",
+        "args":{
+            "batch_size": 64,
+            "num_workers": 0,
+            "shuffle": false,
+            "pin_memory": false
+        }
+    },
+
+
+    "loss": {
+        "lambda_l1_gate": 0.9,
+        "lambda_balancing": 0,
+        "class_weights": [1, 1],
+        "lambda_expert_loss": 0.5,
+        "lambda_domain_loss": 0
+    },
+
+    "metrics": ["classification_report"],
+    "trainer": {
+        "epochs": 20,
+
+        "save_dir": "saved/",
+        "save_period": 1,
+        "verbosity": 2,
+
+        "metric_validation_target" : "min",
+
+        "tensorboard": true
+    }
+}

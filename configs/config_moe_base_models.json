@@ -1,0 +1,109 @@
+{
+    "name": "BaseExperModel",
+    "trainer_name": "TrainerBaseModel",
+    "n_gpu": 1,
+
+    "text_embedding_size": 1024,
+    "budget_size": 300,
+    "dataset1": {
+        "name": "Gossipcop",
+        "type": "TextDataset",
+        "args":{
+            "file_path": "dataset/fn_data/dataset_gossipcop_textemb_deberta.parquet"
+        }
+    },
+    "dataset1_loader": {
+        "type": "DataLoader",
+        "args":{
+            "batch_size": 64,
+            "num_workers": 0,
+            "shuffle": false,
+            "pin_memory": false
+        }
+    },
+
+    "dataset2": {
+        "name": "Politifact",
+        "type": "TextDataset",
+        "args":{
+            "file_path": "dataset/fn_data/dataset_politifact_textemb_deberta.parquet"
+        }
+    },
+    "dataset2_loader": {
+        "type": "DataLoader",
+        "args":{
+            "batch_size": 64,
+            "num_workers": 0,
+            "shuffle": false,
+            "pin_memory": false
+        }
+    },
+
+    "dataset3": {
+        "name": "MD",
+        "type": "TextDataset",
+        "args":{
+            "file_path": "dataset/fn_data/dataset_md_textemb_deberta.parquet"
+        }
+    },
+
+    "dataset3_loader": {
+        "type": "DataLoader",
+        "args":{
+            "batch_size": 64,
+            "num_workers": 0,
+            "shuffle": false,
+            "pin_memory": false
+        }
+    },
+
+    "dataset4": {
+        "name": "Coaid",
+        "type": "TextDataset",
+        "args":{
+            "file_path": "dataset/fn_data/dataset_coaid_textemb_deberta.parquet"
+        }
+    },
+
+    "dataset4_loader": {
+        "type": "DataLoader",
+        "args":{
+            "batch_size": 64,
+            "num_workers": 0,
+            "shuffle": false,
+            "pin_memory": false
+        }
+    },
+
+    "dataset5": {
+        "name": "Liar",
+        "type": "TextDataset",
+        "args":{
+            "file_path": "dataset/fn_data/dataset_liar_textemb_deberta.parquet"
+        }
+    },
+
+    "dataset5_loader": {
+        "type": "DataLoader",
+        "args":{
+            "batch_size": 64,
+            "num_workers": 0,
+            "shuffle": false,
+            "pin_memory": false
+        }
+    },
+
+    "metrics": ["classification_report"],
+    "trainer": {
+        "epochs": 100,
+        "k_fold": 10,
+
+        "save_dir": "saved/",
+        "save_period": 1,
+        "verbosity": 2,
+
+        "metric_validation_target" : "min",
+
+        "tensorboard": true
+    }
+}

@@ -1,0 +1,135 @@
+{
+    "name": "MoeWithMergingAndDomainSignal",
+    "trainer_name": "TrainerCrossDomainWithMergingAndDomainSignal",
+    "n_gpu": 1,
+
+    "text_embedding_size": 1024,
+    "trainable_expert": false,
+    "use_hard_prediction": false,
+    "use_mapper": false,
+    "model_group_type": "by_datasets",
+    "use_ties_merging": true,
+    "pre_train_domain_classifier": true,
+    "expert_model_dump_dir": "saved/base_experts",
+    "expert_model_dump": ["checkpoint-model-A_B.pth", "checkpoint-model-A_C.pth",
+                            "checkpoint-model-A_D.pth", "checkpoint-model-A_E.pth",
+                            "checkpoint-model-A.pth", "checkpoint-model-B_A.pth",
+                            "checkpoint-model-B_C.pth", "checkpoint-model-B_D.pth",
+                            "checkpoint-model-B_E.pth", "checkpoint-model-B.pth",
+                            "checkpoint-model-C_A.pth", "checkpoint-model-C_B.pth",
+                            "checkpoint-model-C_D.pth", "checkpoint-model-C_E.pth",
+                            "checkpoint-model-C.pth", "checkpoint-model-D_A.pth",
+                            "checkpoint-model-D_B.pth", "checkpoint-model-D_C.pth",
+                            "checkpoint-model-D_E.pth", "checkpoint-model-D.pth",
+                            "checkpoint-model-E_A.pth", "checkpoint-model-E_B.pth",
+                            "checkpoint-model-E_C.pth", "checkpoint-model-E_D.pth",
+                            "checkpoint-model-E.pth"],
+    "budget_size": 300,
+    "dataset1": {
+        "name": "Gossipcop",
+        "type": "TextDataset",
+        "args":{
+            "file_path": "dataset/fn_data/dataset_gossipcop_textemb_deberta.parquet"
+        }
+    },
+    "dataset1_loader": {
+        "type": "DataLoader",
+        "args":{
+            "batch_size": 64,
+            "num_workers": 0,
+            "shuffle": false,
+            "pin_memory": false
+        }
+    },
+
+    "dataset2": {
+        "name": "Politifact",
+        "type": "TextDataset",
+        "args":{
+            "file_path": "dataset/fn_data/dataset_politifact_textemb_deberta.parquet"
+        }
+    },
+    "dataset2_loader": {
+        "type": "DataLoader",
+        "args":{
+            "batch_size": 64,
+            "num_workers": 0,
+            "shuffle": false,
+            "pin_memory": false
+        }
+    },
+
+    "dataset3": {
+        "name": "MD",
+        "type": "TextDataset",
+        "args":{
+            "file_path": "dataset/fn_data/dataset_md_textemb_deberta.parquet"
+        }
+    },
+
+    "dataset3_loader": {
+        "type": "DataLoader",
+        "args":{
+            "batch_size": 64,
+            "num_workers": 0,
+            "shuffle": false,
+            "pin_memory": false
+        }
+    },
+
+    "dataset4": {
+        "name": "Coaid",
+        "type": "TextDataset",
+        "args":{
+            "file_path": "dataset/fn_data/dataset_coaid_textemb_deberta.parquet"
+        }
+    },
+
+    "dataset4_loader": {
+        "type": "DataLoader",
+        "args":{
+            "batch_size": 64,
+            "num_workers": 0,
+            "shuffle": false,
+            "pin_memory": false
+        }
+    },
+
+    "dataset5": {
+        "name": "Liar",
+        "type": "TextDataset",
+        "args":{
+            "file_path": "dataset/fn_data/dataset_liar_textemb_deberta.parquet"
+        }
+    },
+
+    "dataset5_loader": {
+        "type": "DataLoader",
+        "args":{
+            "batch_size": 64,
+            "num_workers": 0,
+            "shuffle": false,
+            "pin_memory": false
+        }
+    },
+    "loss": {
+        "lambda_l1_gate": 0.9,
+        "lambda_balancing": 0,
+        "class_weights": [1, 1],
+        "lambda_expert_loss": 0.5,
+        "lambda_domain_loss": 0.1
+    },
+
+    "metrics": ["classification_report"],
+    "trainer": {
+        "epochs": 10000,
+
+        "save_dir": "saved/",
+        "save_period": 1,
+        "verbosity": 2,
+
+        "metric_validation_target" : "min",
+
+        "tensorboard": true
+    }
+}
